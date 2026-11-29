@@ -67,7 +67,7 @@ jobs:
       # no checks and could not satisfy branch protection. Fall back to it
       # anyway when the App secrets are absent — the PR then needs an admin
       # merge, which is better than no PR.
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         id: app-token
         if: steps.fetch.outputs.changed == 'true'
         continue-on-error: true
