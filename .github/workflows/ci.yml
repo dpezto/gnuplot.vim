@@ -45,6 +45,9 @@ jobs:
         editor: [vim, neovim]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # windows-latest no longer ships unzip, which action-setup-vim needs.
+      - if: runner.os == 'Windows'
+        run: choco install unzip --no-progress -y
       - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
         id: vim
         with:
