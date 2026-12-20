@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: reviewdog/action-actionlint@21b0d2b49e827194ccb5d015624c00b5a84c093b # v1
+      - uses: reviewdog/action-actionlint@63472f129a96809089d4399247e62e489ab2d3ec # v1
 
   # vint catches deprecated/unportable VimL that still loads without error
   vint:
@@ -48,7 +48,7 @@ jobs:
       # windows-latest no longer ships unzip, which action-setup-vim needs.
       - if: runner.os == 'Windows'
         run: choco install unzip --no-progress -y
-      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
+      - uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1
         id: vim
         with:
           neovim: ${{ matrix.editor == 'neovim' }}
@@ -79,12 +79,12 @@ jobs:
       # Coverage.py 5.0a5, which setuptools 81 broke.
       - run: pip install covimerage "setuptools<81"
 
-      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
+      - uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1
         id: neovim
         with:
           neovim: true
           version: stable
-      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
+      - uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1
         id: vim
         with:
           version: stable
